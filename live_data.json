@@ -1,1 +1,204 @@
-{"status":"Waiting for first collector run","updated_at":"","spot":null,"atm":null,"expiry":"","rows":[]}
+{
+  "status": "LIVE",
+  "updated_at": "2026-12-30 09:34:33 IST",
+  "spot": 25458.45,
+  "atm": 25450.0,
+  "expiry": "2027-01-05",
+  "rows": [
+    {
+      "Strike": 25050.0,
+      "CE LTP": 502.75,
+      "CE Current OI": 60905,
+      "CE Previous Day OI": 69355,
+      "CE Day Change OI": -8450,
+      "PE LTP": 27.3,
+      "PE Current OI": 1154075,
+      "PE Previous Day OI": 677885,
+      "PE Day Change OI": 476190
+    },
+    {
+      "Strike": 25100.0,
+      "CE LTP": 461.0,
+      "CE Current OI": 795600,
+      "CE Previous Day OI": 822055,
+      "CE Day Change OI": -26455,
+      "PE LTP": 32.75,
+      "PE Current OI": 4371965,
+      "PE Previous Day OI": 2523170,
+      "PE Day Change OI": 1848795
+    },
+    {
+      "Strike": 25150.0,
+      "CE LTP": 418.45,
+      "CE Current OI": 294255,
+      "CE Previous Day OI": 432770,
+      "CE Day Change OI": -138515,
+      "PE LTP": 39.7,
+      "PE Current OI": 1610895,
+      "PE Previous Day OI": 840905,
+      "PE Day Change OI": 769990
+    },
+    {
+      "Strike": 25200.0,
+      "CE LTP": 375.55,
+      "CE Current OI": 3332160,
+      "CE Previous Day OI": 3641560,
+      "CE Day Change OI": -309400,
+      "PE LTP": 48.4,
+      "PE Current OI": 7073365,
+      "PE Previous Day OI": 4776525,
+      "PE Day Change OI": 2296840
+    },
+    {
+      "Strike": 25250.0,
+      "CE LTP": 336.55,
+      "CE Current OI": 932685,
+      "CE Previous Day OI": 1259050,
+      "CE Day Change OI": -326365,
+      "PE LTP": 57.9,
+      "PE Current OI": 2377635,
+      "PE Previous Day OI": 1306500,
+      "PE Day Change OI": 1071135
+    },
+    {
+      "Strike": 25300.0,
+      "CE LTP": 298.55,
+      "CE Current OI": 3206645,
+      "CE Previous Day OI": 4291170,
+      "CE Day Change OI": -1084525,
+      "PE LTP": 70.15,
+      "PE Current OI": 7386990,
+      "PE Previous Day OI": 3217370,
+      "PE Day Change OI": 4169620
+    },
+    {
+      "Strike": 25350.0,
+      "CE LTP": 261.95,
+      "CE Current OI": 1361620,
+      "CE Previous Day OI": 1460160,
+      "CE Day Change OI": -98540,
+      "PE LTP": 83.85,
+      "PE Current OI": 3897595,
+      "PE Previous Day OI": 749320,
+      "PE Day Change OI": 3148275
+    },
+    {
+      "Strike": 25400.0,
+      "CE LTP": 227.7,
+      "CE Current OI": 5881525,
+      "CE Previous Day OI": 4628910,
+      "CE Day Change OI": 1252615,
+      "PE LTP": 99.7,
+      "PE Current OI": 9127885,
+      "PE Previous Day OI": 2330900,
+      "PE Day Change OI": 6796985
+    },
+    {
+      "Strike": 25450.0,
+      "CE LTP": 197.5,
+      "CE Current OI": 4182295,
+      "CE Previous Day OI": 2581540,
+      "CE Day Change OI": 1600755,
+      "PE LTP": 117.0,
+      "PE Current OI": 3612765,
+      "PE Previous Day OI": 822510,
+      "PE Day Change OI": 2790255
+    },
+    {
+      "Strike": 25500.0,
+      "CE LTP": 167.6,
+      "CE Current OI": 8153535,
+      "CE Previous Day OI": 6183190,
+      "CE Day Change OI": 1970345,
+      "PE LTP": 137.0,
+      "PE Current OI": 6656650,
+      "PE Previous Day OI": 2824965,
+      "PE Day Change OI": 3831685
+    },
+    {
+      "Strike": 25550.0,
+      "CE LTP": 139.2,
+      "CE Current OI": 2353910,
+      "CE Previous Day OI": 1465230,
+      "CE Day Change OI": 888680,
+      "PE LTP": 161.4,
+      "PE Current OI": 845650,
+      "PE Previous Day OI": 180635,
+      "PE Day Change OI": 665015
+    },
+    {
+      "Strike": 25600.0,
+      "CE LTP": 116.25,
+      "CE Current OI": 4894370,
+      "CE Previous Day OI": 4126395,
+      "CE Day Change OI": 767975,
+      "PE LTP": 185.95,
+      "PE Current OI": 1609075,
+      "PE Previous Day OI": 880490,
+      "PE Day Change OI": 728585
+    },
+    {
+      "Strike": 25650.0,
+      "CE LTP": 94.4,
+      "CE Current OI": 1699165,
+      "CE Previous Day OI": 1057095,
+      "CE Day Change OI": 642070,
+      "PE LTP": 216.85,
+      "PE Current OI": 226070,
+      "PE Previous Day OI": 66365,
+      "PE Day Change OI": 159705
+    },
+    {
+      "Strike": 25700.0,
+      "CE LTP": 75.0,
+      "CE Current OI": 4126850,
+      "CE Previous Day OI": 3382145,
+      "CE Day Change OI": 744705,
+      "PE LTP": 247.75,
+      "PE Current OI": 675675,
+      "PE Previous Day OI": 407680,
+      "PE Day Change OI": 267995
+    },
+    {
+      "Strike": 25750.0,
+      "CE LTP": 59.2,
+      "CE Current OI": 2013635,
+      "CE Previous Day OI": 1446250,
+      "CE Day Change OI": 567385,
+      "PE LTP": 281.45,
+      "PE Current OI": 205725,
+      "PE Previous Day OI": 82420,
+      "PE Day Change OI": 123305
+    },
+    {
+      "Strike": 25800.0,
+      "CE LTP": 46.45,
+      "CE Current OI": 5834855,
+      "CE Previous Day OI": 5395000,
+      "CE Day Change OI": 439855,
+      "PE LTP": 316.0,
+      "PE Current OI": 1076920,
+      "PE Previous Day OI": 1052090,
+      "PE Day Change OI": 24830
+    },
+    {
+      "Strike": 25850.0,
+      "CE LTP": 35.5,
+      "CE Current OI": 1957995,
+      "CE Previous Day OI": 964665,
+      "CE Day Change OI": 993330,
+      "PE LTP": 356.35,
+      "PE Current OI": 61880,
+      "PE Previous Day OI": 34840,
+      "PE Day Change OI": 27040
+    }
+  ],
+  "summary": {
+    "ce_day_oi_change_17_strikes": 7875465,
+    "pe_day_oi_change_17_strikes": 29196245,
+    "net_pe_minus_ce_day_oi_change": 21320780,
+    "ce_change_since_previous_snapshot": null,
+    "pe_change_since_previous_snapshot": null,
+    "net_change_since_previous_snapshot": null
+  }
+}
