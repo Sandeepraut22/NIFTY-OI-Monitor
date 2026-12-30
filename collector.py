@@ -1,12 +1,16 @@
 """Scheduled NIFTY OI collector for GitHub Actions.
 
-Runs once per GitHub Actions schedule invocation. GitHub cron is best-effort,
-not a guaranteed exact 5-minute scheduler.
+For each successful snapshot, totals are calculated from the 17 selected strikes
+(ATM - 8 through ATM + 8). Day-change values are current OI minus previous-day OI.
+The 5-minute change is the difference between consecutive snapshots of those
+cumulative day-change totals.
 """
-import json, os
+import json
+import os
 from datetime import datetime, time as dtime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
 import pandas as pd
 from neo_api_client import NeoAPI
 
@@ -70,6 +74,22 @@ def spot_value(data):
     return None
 
 
+def previous_history_totals():
+    if not HISTORY_FILE.exists():
+        return None
+    try:
+        hist = pd.read_csv(HISTORY_FILE)
+        if hist.empty:
+            return None
+        last = hist.iloc[-1]
+        return {
+            "ce": num(last.get("ce_day_oi_change_17_strikes")),
+            "pe": num(last.get("pe_day_oi_change_17_strikes")),
+        }
+    except Exception:
+        return None
+
+
 def main():
     now = datetime.now(IST)
     stamp = now.strftime("%Y-%m-%d %H:%M:%S IST")
@@ -81,7 +101,7 @@ def main():
     if not key:
         raise RuntimeError("Missing KOTAK_CONSUMER_KEY GitHub Actions secret.")
 
-    # Matches the user's supplied working setup: Consumer Key only.
+    # Consumer-Key-only setup as confirmed by the user.
     client = NeoAPI(consumer_key=key, environment="prod", access_token=None, neo_fin_key=None)
     response = client.option_chain(exchange="nse_fo", underlying="NIFTY", expiry=None,
                                    instrument_type="option", count=40)
@@ -93,12 +113,14 @@ def main():
         raise RuntimeError("Option-chain response contains no valid contracts.")
 
     strikes = sorted({x["strike"] for x in contracts})
-    diffs = [b-a for a, b in zip(strikes, strikes[1:]) if b > a]
+    diffs = [b - a for a, b in zip(strikes, strikes[1:]) if b > a]
     step = min(diffs) if diffs else 50.0
     spot = spot_value(data)
-    atm = min(strikes, key=lambda x: abs(x-spot)) if spot else strikes[len(strikes)//2]
-    selected = [atm + i*step for i in range(-8, 9)]
+    atm = min(strikes, key=lambda x: abs(x - spot)) if spot else strikes[len(strikes) // 2]
+    selected = [atm + i * step for i in range(-8, 9)]
+    selected_set = set(selected)
     by_key = {(x["strike"], x["type"]): x for x in contracts}
+
     rows = []
     for strike in selected:
         row = {"Strike": strike}
@@ -110,20 +132,46 @@ def main():
             row[f"{side} Day Change OI"] = int(x["day_change"]) if x else None
         rows.append(row)
 
+    displayed = [x for x in contracts if x["strike"] in selected_set]
+    ce_total = int(sum(x["day_change"] for x in displayed if x["type"] == "CE"))
+    pe_total = int(sum(x["day_change"] for x in displayed if x["type"] == "PE"))
+    net_total = pe_total - ce_total
+
+    previous = previous_history_totals()
+    ce_5m = ce_total - previous["ce"] if previous else None
+    pe_5m = pe_total - previous["pe"] if previous else None
+    net_5m = (pe_5m - ce_5m) if previous else None
+
     expiry = (data.get("common_data") or {}).get("expiryDt") or "Nearest"
-    payload = {"status": "LIVE", "updated_at": stamp, "spot": spot,
-               "atm": atm, "expiry": expiry, "rows": rows}
+    payload = {
+        "status": "LIVE", "updated_at": stamp, "spot": spot, "atm": atm,
+        "expiry": expiry, "rows": rows,
+        "summary": {
+            "ce_day_oi_change_17_strikes": ce_total,
+            "pe_day_oi_change_17_strikes": pe_total,
+            "net_pe_minus_ce_day_oi_change": net_total,
+            "ce_change_since_previous_snapshot": ce_5m,
+            "pe_change_since_previous_snapshot": pe_5m,
+            "net_change_since_previous_snapshot": net_5m,
+        },
+    }
     LIVE_FILE.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
 
-    # History metric is the sum of day OI change across the 17 displayed strikes.
-    displayed = [x for x in contracts if x["strike"] in set(selected)]
-    ce = sum(x["day_change"] for x in displayed if x["type"] == "CE")
-    pe = sum(x["day_change"] for x in displayed if x["type"] == "PE")
-    hist = pd.DataFrame([{"capture_time": stamp, "spot": spot, "atm": atm,
-                          "ce_day_oi_change_17_strikes": ce,
-                          "pe_day_oi_change_17_strikes": pe}])
-    hist.to_csv(HISTORY_FILE, mode="a", header=not HISTORY_FILE.exists(), index=False)
-    print(f"Saved {len(rows)} strikes; spot={spot}; ATM={atm}; expiry={expiry}")
+    hist_row = {
+        "capture_time": stamp, "spot": spot, "atm": atm,
+        "ce_day_oi_change_17_strikes": ce_total,
+        "pe_day_oi_change_17_strikes": pe_total,
+        "net_pe_minus_ce_day_oi_change": net_total,
+        "ce_change_since_previous_snapshot": ce_5m,
+        "pe_change_since_previous_snapshot": pe_5m,
+        "net_change_since_previous_snapshot": net_5m,
+    }
+    pd.DataFrame([hist_row]).to_csv(HISTORY_FILE, mode="a", header=not HISTORY_FILE.exists(), index=False)
+    print(f"Saved 17-strike OI changes: CE={ce_total}, PE={pe_total}, Net PE-CE={net_total}")
+    if previous:
+        print(f"Since previous snapshot: CE={ce_5m}, PE={pe_5m}, Net={net_5m}")
+    else:
+        print("First snapshot: 5-minute differences will be available from the next successful snapshot.")
 
 
 if __name__ == "__main__":
