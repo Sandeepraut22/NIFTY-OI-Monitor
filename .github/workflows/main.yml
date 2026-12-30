@@ -30,3 +30,11 @@ jobs:
         env:
           KOTAK_CONSUMER_KEY: ${{ secrets.KOTAK_CONSUMER_KEY }}
         run: python collector.py
+
+      - name: Save OI history to GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live_data.json oi_history.csv
+          git diff --cached --quiet || git commit -m "Update NIFTY OI history"
+          git push
