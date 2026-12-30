@@ -3,6 +3,7 @@ name: NIFTY OI collection
 on:
   workflow_dispatch:
   schedule:
+    # 9:15 AM to 3:00 PM IST, Monday to Friday
     - cron: "*/5 3-9 * * 1-5"
 
 permissions:
